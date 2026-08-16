@@ -1,6 +1,6 @@
 # Для модоробів
 
-Детальний гайд по всьому пайплайну перекладу - для тих, хто хоче продовжити цей проєкт якщо вдруг я його закину, або зробити локалізацію для іншої гри цим же методом.
+Детальний гайд по всьому пайплайну перекладу - для тих, хто хоче продовжити цей проєкт, або зробити локалізацію для іншої гри цим же методом.
 
 > Якщо готуєш переклад для **іншої** гри на Unreal Engine - кроки 1-4 підійдуть майже без змін, крок 5 (пакування/встановлення) доведеться підбирати заново під конкретну гру (див. примітку в кінці).
 
@@ -35,10 +35,10 @@
 Гра вийшла новим патчем (зʼявились нові ключі), або хтось форкнув цей проєкт чи взяв цей метод для іншої гри й хоче продовжити наявний переклад - у будь-якому з цих випадків **не треба перекладати все з нуля**. Використовуй `0-mergeloc.py`:
 
 1. Видобудь свіжий `Game.json` (Крок 1 вище) - актуальний повний список ключів гри.
-2. Відкрий термінал (PowerShell/cmd), перейди командою `cd` у теку з файлами й скриптами (або поклади `0-mergeloc.py` туди), і запусти:
+2. Відкрий термінал (PowerShell/cmd), перейди командою `cd` у корінь репозиторію (там, де лежать твої `Game.json`/`Game_uk_merged_v2.json`), і запусти:
 
 ```
-python 0-mergeloc.py Game.json Game_uk_merged_v2.json merged_for_translation.csv
+python scripts/0-mergeloc.py Game.json Game_uk_merged_v2.json merged_for_translation.csv
 ```
 
 Другим аргументом (тобто другим після `Game.json` у команді вище - у прикладі це `Game_uk_merged_v2.json`) можна дати наявну базу перекладу як CSV (`key`/`source_uk`) або одразу як JSON у форматі `Game_uk_merged_v2.json` - скрипт сам розпізнає формат за розширенням файлу.
@@ -58,7 +58,7 @@ python 0-mergeloc.py Game.json Game_uk_merged_v2.json merged_for_translation.csv
 3. Запусти скрипт у терміналі з теки проєкту, передавши свої файли аргументами:
 
 ```
-python 0-translate_rivals.py to_translate.json Game_uk_merged_v2.json Game_uk_merged_v2.json
+python scripts/0-translate_rivals.py to_translate.json Game_uk_merged_v2.json Game_uk_merged_v2.json
 ```
 
 Три аргументи (усі необов'язкові) відповідно: файл з рядками на переклад, твій наявний переклад (звідки береться те, що вже перекладено і не чіпається), і куди зберегти результат - можна вказати той самий `Game_uk_merged_v2.json`, він оновиться на місці.
@@ -87,7 +87,7 @@ python 0-translate_rivals.py to_translate.json Game_uk_merged_v2.json Game_uk_me
 Спершу зроби CSV із `Game_uk_merged_v2.json` (потрібен формат `key,source,target`, ключ у вигляді `namespace/key`):
 
 ```
-python 0-build_csv.py Game.json Game_uk_merged_v2.json Game_full_translated.csv
+python scripts/0-build_csv.py Game.json Game_uk_merged_v2.json Game_full_translated.csv
 ```
 
 Потім згенеруй `.locres`:
