@@ -15,7 +15,9 @@ The game blocks unsigned mods (since April 2025). Before installing this or any 
 
 ## For modders / localizers
 
-Want to build a localization for another game using this same pipeline, or contribute to this one? See the **[Localization Guide](../../wiki/Localization-Guide)** page *(coming soon)*.
+Want to build a localization for another game using this same pipeline, or contribute to this one? See:
+- **[For-Modders-ENG](For-Modders-ENG)** - full pipeline guide (English)
+- **[Scripts-ENG-UA](Scripts-ENG-UA)** - description of every script in the repo (English + Ukrainian)
 
 ---
 
@@ -36,4 +38,6 @@ Want to build a localization for another game using this same pipeline, or contr
 
 ## Для моддерів / локалізаторів
 
-Хочеш зробити локалізацію для іншої гри цим же пайплайном або допомогти з цим проєктом? Дивись сторінку **[Localization Guide](../../wiki/Localization-Guide)** *(скоро)*.
+Хочеш зробити локалізацію для іншої гри цим же пайплайном або допомогти з цим проєктом? Дивись:
+- **[For-Modders-UA](For-Modders-UA)** - повний гайд по пайплайну (українською)
+- **[Scripts-ENG-UA](Scripts-ENG-UA)** - опис кожного скрипта в репозиторії (англійською + українською)
