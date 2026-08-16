@@ -16,7 +16,7 @@ The main auto-translation script. Takes a JSON structured as `namespace -> {key:
 
 **Usage:**
 ```
-python 0-translate_rivals.py [to_translate.json] [existing_uk.json] [output.json]
+python scripts/0-translate_rivals.py [to_translate.json] [existing_uk.json] [output.json]
 ```
 All three arguments are optional. First is the file with strings to translate, second is your existing translation (kept as-is where already translated), third is where to save the merged result - can be the same file as the second argument to update it in place. Also writes `translated_uk.json` next to the script as a resumable cache of newly translated strings.
 
@@ -28,7 +28,7 @@ Used whenever the game updates with new keys, or when merging a translation from
 
 **Usage:**
 ```
-python 0-mergeloc.py Game.json Game_uk_merged_v2.json merged_for_translation.csv to_translate.json
+python scripts/0-mergeloc.py Game.json Game_uk_merged_v2.json merged_for_translation.csv to_translate.json
 ```
 
 ## `0-build_csv.py`
@@ -37,7 +37,7 @@ Converts `Game_uk_merged_v2.json` into the CSV format `UnrealLocres.exe import` 
 
 **Usage:**
 ```
-python 0-build_csv.py Game.json Game_uk_merged_v2.json Game_full_translated.csv
+python scripts/0-build_csv.py Game.json Game_uk_merged_v2.json Game_full_translated.csv
 ```
 
 ## `0-Fill_translation.py`
@@ -46,7 +46,7 @@ Helper script: takes a CSV (first column is a key formatted as `namespace/key`) 
 
 **Usage:**
 ```
-python 0-Fill_translation.py Game.csv Game_uk_merged_v2.json Game_translated.csv
+python scripts/0-Fill_translation.py Game.csv Game_uk_merged_v2.json Game_translated.csv
 ```
 
 ## `0-bruh.py`
@@ -55,7 +55,7 @@ CSV filter: keeps only rows where the `source` column is mostly Latin/Cyrillic s
 
 **Usage:**
 ```
-python 0-bruh.py MarvelRivals_full.csv MarvelRivals_english_only.csv
+python scripts/0-bruh.py MarvelRivals_full.csv MarvelRivals_english_only.csv
 ```
 
 ## Data files (not scripts)
@@ -88,7 +88,7 @@ For how all these files and scripts fit together into the full pipeline (from ex
 
 **Запуск:**
 ```
-python 0-translate_rivals.py [to_translate.json] [наявний_переклад.json] [куди_зберегти.json]
+python scripts/0-translate_rivals.py [to_translate.json] [наявний_переклад.json] [куди_зберегти.json]
 ```
 Усі три аргументи необов'язкові. Перший - файл з рядками на переклад, другий - твій наявний переклад (те, що вже перекладено, лишається без змін), третій - куди зберегти результат мержу (можна вказати той самий файл, що й другий аргумент, щоб оновити на місці). Також пише `translated_uk.json` поруч зі скриптом - кеш нових перекладів, підтримує resume при перезапуску.
 
@@ -100,7 +100,7 @@ python 0-translate_rivals.py [to_translate.json] [наявний_перекла�
 
 **Запуск:**
 ```
-python 0-mergeloc.py Game.json Game_uk_merged_v2.json merged_for_translation.csv to_translate.json
+python scripts/0-mergeloc.py Game.json Game_uk_merged_v2.json merged_for_translation.csv to_translate.json
 ```
 
 ## `0-build_csv.py`
@@ -109,7 +109,7 @@ python 0-mergeloc.py Game.json Game_uk_merged_v2.json merged_for_translation.csv
 
 **Запуск:**
 ```
-python 0-build_csv.py Game.json Game_uk_merged_v2.json Game_full_translated.csv
+python scripts/0-build_csv.py Game.json Game_uk_merged_v2.json Game_full_translated.csv
 ```
 
 ## `0-Fill_translation.py`
@@ -118,7 +118,7 @@ python 0-build_csv.py Game.json Game_uk_merged_v2.json Game_full_translated.csv
 
 **Запуск:**
 ```
-python 0-Fill_translation.py Game.csv Game_uk_merged_v2.json Game_translated.csv
+python scripts/0-Fill_translation.py Game.csv Game_uk_merged_v2.json Game_translated.csv
 ```
 
 ## `0-bruh.py`
@@ -127,7 +127,7 @@ python 0-Fill_translation.py Game.csv Game_uk_merged_v2.json Game_translated.csv
 
 **Запуск:**
 ```
-python 0-bruh.py MarvelRivals_full.csv MarvelRivals_english_only.csv
+python scripts/0-bruh.py MarvelRivals_full.csv MarvelRivals_english_only.csv
 ```
 
 ## Файли даних (не скрипти)
