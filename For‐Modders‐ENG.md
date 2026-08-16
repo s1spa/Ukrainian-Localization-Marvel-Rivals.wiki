@@ -1,6 +1,6 @@
 # For Modders
 
-A detailed guide to the whole translation pipeline - for anyone who wants to continue this project if i leave this project, or build a localization for another game using the same method.
+A detailed guide to the whole translation pipeline - for anyone who wants to continue this project, or build a localization for another game using the same method.
 
 > If you're preparing a translation for **another** Unreal Engine game - Steps 1-4 will work almost unchanged, Step 5 (packaging/installation) will need to be figured out separately for that specific game (see the note at the end).
 
@@ -35,10 +35,10 @@ Both files are an immutable base - `Game.json` is never edited by hand.
 The game shipped a new patch (new keys appeared), or someone forked this project or took this method for another game and wants to continue an existing translation - in either case, **there's no need to translate everything from scratch**. Use `0-mergeloc.py`:
 
 1. Extract a fresh `Game.json` (Step 1 above) - the current, complete list of the game's keys.
-2. Open a terminal (PowerShell/cmd), `cd` into the folder with your files and scripts (or drop `0-mergeloc.py` in there), and run:
+2. Open a terminal (PowerShell/cmd), `cd` into the repository root (where your `Game.json`/`Game_uk_merged_v2.json` live), and run:
 
 ```
-python 0-mergeloc.py Game.json Game_uk_merged_v2.json merged_for_translation.csv
+python scripts/0-mergeloc.py Game.json Game_uk_merged_v2.json merged_for_translation.csv
 ```
 
 The second argument (i.e. the second one after `Game.json` in the command above - in the example that's `Game_uk_merged_v2.json`) can be an existing translation database as either a CSV (`key`/`source_uk`) or directly as JSON in the `Game_uk_merged_v2.json` shape - the script detects the format from the file extension.
@@ -58,7 +58,7 @@ This way only genuinely new lines get translated, not the entire array (60,000+ 
 3. Run the script from the project folder in a terminal, passing your files as arguments:
 
 ```
-python 0-translate_rivals.py to_translate.json Game_uk_merged_v2.json Game_uk_merged_v2.json
+python scripts/0-translate_rivals.py to_translate.json Game_uk_merged_v2.json Game_uk_merged_v2.json
 ```
 
 Three arguments (all optional), respectively: the file with lines to translate, your existing translation (the source of what's already translated and stays untouched), and where to save the result - you can point it at the same `Game_uk_merged_v2.json` to update it in place.
@@ -87,7 +87,7 @@ The most important and longest stage. Machine translation systematically mixes u
 First build the CSV from `Game_uk_merged_v2.json` (needs the `key,source,target` format, key formatted as `namespace/key`):
 
 ```
-python 0-build_csv.py Game.json Game_uk_merged_v2.json Game_full_translated.csv
+python scripts/0-build_csv.py Game.json Game_uk_merged_v2.json Game_full_translated.csv
 ```
 
 Then generate the `.locres`:
